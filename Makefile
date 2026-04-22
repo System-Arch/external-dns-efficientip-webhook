@@ -6,20 +6,23 @@ TESTPARALLELISM := 4
 
 WORKING_DIR := $(shell pwd)
 
+.PHONY: all
+all : test
+
 .PHONY: clean
 clean::
 	rm -rf $(WORKING_DIR)/bin
 
 .PHONY: build
-build::
+build:: lint
 	go build -o $(WORKING_DIR)/bin/${ARTIFACT_NAME} ./cmd/webhook
 	chmod +x $(WORKING_DIR)/bin/${ARTIFACT_NAME}
 
 .PHONY: test
-test::
+test:: build
 	go test -v -tags=all -parallel ${TESTPARALLELISM} -timeout 2h -covermode atomic -coverprofile=covprofile ./...
 
 .PHONY: lint
 lint: ## Run golangci-lint against code.
 	mkdir -p build/reports
-	go run github.com/golangci/golangci-lint/cmd/golangci-lint run --timeout 2m
+	go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint run --timeout 2m

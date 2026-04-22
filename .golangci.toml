@@ -1,12 +1,14 @@
+version = 2
+
 [run]
 timeout = "120s"
 
 [output]
-format = "colored-line-number"
+formatters = [ "goimports", "gofmt" ]
 
 [linters]
 enable = [
-    "gocyclo", "unconvert", "goimports","vetshadow", "misspell", "ineffassign","goconst", "vet", "unparam", "gofmt"]
+    "gocyclo", "unconvert", "misspell", "ineffassign", "goconst", "govet", "unparam" ]
 
 [issues]
 exclude-use-default = false
